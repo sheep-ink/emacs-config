@@ -1,4 +1,4 @@
-#+title: Emacs Configs
+#+title: Emacs Configuration
 
 * Initialization
 
@@ -8,19 +8,20 @@
   (require 'package)
   (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
-  <<ui>>
+  <<interface>>
+  <<buffers>>
 
   <<org-mode>>
 
-  <<keybinds>>
+  <<keybindings>>
 
-  (setq custom-file
-        (expand-file-name "custom.el" user-emacs-directory))
+  (setopt custom-file
+  	(expand-file-name "custom.el" user-emacs-directory))
 #+end_src
 
-* View
+* Interface
 :properties:
-:header-args:emacs-lisp: :noweb-ref view
+:header-args:emacs-lisp: :noweb-ref interface
 :end:
 
 ** Theme
@@ -42,11 +43,29 @@
 
 ** Workspaces
 
-* Buffer
+* Buffers
+:properties:
+:header-args:emacs-lisp: :noweb-ref buffers
+:end:
+
+** Auto Revert
+
+Emacs で開いているファイルが外部で変更されたとき, 自動で再読み込みを行う.
+
+#+begin_src emacs-lisp
+  (use-package autorevert
+    :ensure nil
+    :custom
+    (global-auto-revert-non-file-buffers t) ; dired や *Buffer List* も対象とする.
+    (auto-revert-verbose nil) ; revert 時のメッセージ表示を抑制.
+    (auto-revert-check-vc-info t) ; version 管理情報を定期的に更新. Emacs 外部での Git 操作を想定.
+    :config
+    (global-auto-revert-mode 1))
+#+end_src
 
 * Minibuffer
 
-* Org-mode
+* Org Mode
 
 Org-mode は設定項目が多岐に渡るので, 以下のコードブロックからさらに別のコードブロックを参照予定です.
 
@@ -55,7 +74,7 @@ Org-mode は設定項目が多岐に渡るので, 以下のコードブロック
     :ensure nil)
 #+end_src
 
-** Org-babel
+** Org Babel
 
 - org-babel-tangle :: C-c C-v t
 - org-babel-expand-src-block :: C-c C-v v noweb の参照が展開された code を preview buffer で確認.
@@ -64,9 +83,9 @@ Org-mode は設定項目が多岐に渡るので, 以下のコードブロック
 
 - C-x C-e cursor 直前の S 式を評価する. たとえば keybind を 1 行変更した場合, その式を評価すれば直ちに反映される.
 
-* Keybinds
+* Keybindings
 :properties:
-:header-args:emacs-lisp: :noweb-ref keybinds
+:header-args:emacs-lisp: :noweb-ref keybindings
 :end:
 
 #+begin_src emacs-lisp
@@ -92,5 +111,7 @@ Org-mode は設定項目が多岐に渡るので, 以下のコードブロック
    '("e" . meow-next-word)
    '("b" . meow-back-word))
 #+end_src
+
+*** Org Mode
 
 * .emacs.d
