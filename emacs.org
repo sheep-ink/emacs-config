@@ -1,0 +1,96 @@
+#+title: Emacs Configs
+
+* Initialization
+
+#+begin_src emacs-lisp :tangle init.el :noweb yes
+  ;;; init.el -*- lexical-binding: t; -*-
+
+  (require 'package)
+  (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
+
+  <<ui>>
+
+  <<org-mode>>
+
+  <<keybinds>>
+
+  (setq custom-file
+        (expand-file-name "custom.el" user-emacs-directory))
+#+end_src
+
+* View
+:properties:
+:header-args:emacs-lisp: :noweb-ref view
+:end:
+
+** Theme
+
+#+begin_src emacs-lisp
+  (use-package catppuccin-theme
+    :ensure t
+    :config
+    (load-theme 'catppuccin t))
+#+end_src
+
+** Frames and Windows
+
+#+begin_src emacs-lisp
+  (menu-bar-mode -1)
+  (tool-bar-mode -1)
+  (scroll-bar-mode -1)
+#+end_src
+
+** Workspaces
+
+* Buffer
+
+* Minibuffer
+
+* Org-mode
+
+Org-mode は設定項目が多岐に渡るので, 以下のコードブロックからさらに別のコードブロックを参照予定です.
+
+#+begin_src emacs-lisp :noweb-ref org-mode :noweb yes
+  (use-package org
+    :ensure nil)
+#+end_src
+
+** Org-babel
+
+- org-babel-tangle :: C-c C-v t
+- org-babel-expand-src-block :: C-c C-v v noweb の参照が展開された code を preview buffer で確認.
+- load-file :: 指定したファイル (init.el など) を読み込んで評価する.
+- restart-emacs :: Emacs の再起動.
+
+- C-x C-e cursor 直前の S 式を評価する. たとえば keybind を 1 行変更した場合, その式を評価すれば直ちに反映される.
+
+* Keybinds
+:properties:
+:header-args:emacs-lisp: :noweb-ref keybinds
+:end:
+
+#+begin_src emacs-lisp
+  (use-package meow
+    :ensure t
+    :demand t
+    :config
+    (meow-global-mode 1))
+#+end_src
+
+** Normal Mode
+
+#+begin_src emacs-lisp
+  (meow-normal-define-key
+   '("i" . meow-insert)
+
+   '("h" . meow-left)
+   '("j" . meow-next)
+   '("k" . meow-prev)
+   '("l" . meow-right)
+
+   '("w" . meow-mark-word)
+   '("e" . meow-next-word)
+   '("b" . meow-back-word))
+#+end_src
+
+* .emacs.d

@@ -1,0 +1,6 @@
+*
+
+!/.gitignore
+!/emacs.org
+!/README.org
+!/abbrev_defs
