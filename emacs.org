@@ -5,6 +5,9 @@
 #+begin_src emacs-lisp :tangle init.el :noweb yes
   ;;; init.el -*- lexical-binding: t; -*-
 
+  (setopt custom-file
+  	(expand-file-name "custom.el" user-emacs-directory))
+
   (require 'package)
   (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
@@ -14,9 +17,6 @@
   <<org-mode>>
 
   <<keybindings>>
-
-  (setopt custom-file
-  	(expand-file-name "custom.el" user-emacs-directory))
 #+end_src
 
 * Interface
